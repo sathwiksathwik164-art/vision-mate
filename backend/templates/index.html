@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionMate AI - Python Accessibility Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Top Accessible Header -->
+  <header class="glass">
+    <div class="logo-group">
+      <div class="logo-icon" aria-hidden="true">👁️</div>
+      <div class="logo-text">
+        <h1>VisionMate AI</h1>
+        <p>Python Unified Accessibility Suite</p>
+      </div>
+    </div>
+    <div class="status-badge" role="status">
+      <span class="status-dot"></span>
+      <span>AI Ready</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Top Nav Tabs -->
+    <nav class="nav-tabs" aria-label="Main Navigation">
+      <button class="nav-tab-btn active" data-tab-target="home">🏠 Home</button>
+      <button class="nav-tab-btn" data-tab-target="camera">📷 Camera Vision</button>
+      <button class="nav-tab-btn" data-tab-target="voice">🎙️ Voice Assistant</button>
+      <button class="nav-tab-btn" data-tab-target="ocr">📄 Document OCR</button>
+      <button class="nav-tab-btn" data-tab-target="memory">🧠 Smart Memory</button>
+      <button class="nav-tab-btn danger-tab" data-tab-target="emergency">🚨 SOS Emergency</button>
+      <button class="nav-tab-btn" data-tab-target="settings">⚙️ Settings</button>
+    </nav>
+
+    <!-- 1. HOME TAB -->
+    <section id="tab-home" class="tab-content active">
+      <!-- AI Assistant Welcome Card -->
+      <div class="glass feature-card" style="margin-bottom: 1.5rem; background: linear-gradient(135deg, rgba(79,70,229,0.25), rgba(6,182,212,0.2)); border: 2px solid rgba(79,70,229,0.4); position: relative; overflow: hidden;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 0 20px rgba(79,70,229,0.5);">
+              🤖
+            </div>
+            <div>
+              <span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 800; letter-spacing: 0.05em; color: var(--accent);">VisionMate AI Assistant</span>
+              <h2 style="font-size: 1.6rem; font-weight: 800; margin-top: 0.1rem;">What can I help you with today?</h2>
+            </div>
+          </div>
+          <button id="btn-home-speak-greeting" class="btn btn-outline" style="font-size: 0.85rem; padding: 0.4rem 0.9rem;" title="Hear greeting speech">
+            🔊 Hear Greeting
+          </button>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.25rem;">
+          I am your intelligent accessibility assistant. Speak aloud, type below, or choose an instant tool to describe surroundings, read text, or recall memories.
+        </p>
+
+        <!-- Quick AI Question Input Bar -->
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+          <input type="text" id="home-assistant-input" placeholder="Ask like: 'What can you help me with?' or 'Describe surroundings'..." 
+                 style="flex: 1; padding: 0.85rem 1rem; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); color: #fff; font-size: 1rem;" />
+          <button id="btn-home-assistant-mic" class="btn btn-outline" style="font-size: 1.25rem; padding: 0 1rem;" title="Speak with Microphone">🎙️</button>
+          <button id="btn-home-assistant-send" class="btn btn-primary" style="padding: 0 1.25rem;">Ask AI</button>
+        </div>
+
+        <!-- Home Assistant Live Response Box -->
+        <div id="home-assistant-response-box" class="glass" style="display: none; padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem; background: rgba(15,23,42,0.8); border: 1px solid var(--primary);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+            <strong style="color: var(--accent); font-size: 0.85rem;">🤖 VisionMate AI Response:</strong>
+            <button id="btn-home-replay-audio" class="btn btn-outline" style="font-size: 0.75rem; padding: 0.2rem 0.6rem;">🔊 Replay</button>
+          </div>
+          <p id="home-assistant-reply-text" style="font-size: 1.05rem; font-weight: 500;"></p>
+        </div>
+
+        <!-- Quick Prompts Chips -->
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <button class="tag home-quick-prompt" data-prompt="What can you help me with?" style="cursor: pointer; background: rgba(79,70,229,0.3); color: #fff; border: 1px solid rgba(79,70,229,0.5); padding: 0.4rem 0.75rem;">⚡ What can you do?</button>
+          <button class="tag home-quick-prompt" data-prompt="Open camera to describe surroundings" style="cursor: pointer; background: rgba(6,182,212,0.2); color: #fff; border: 1px solid rgba(6,182,212,0.4); padding: 0.4rem 0.75rem;">📷 Describe Surroundings</button>
+          <button class="tag home-quick-prompt" data-prompt="Open OCR to read document" style="cursor: pointer; background: rgba(245,158,11,0.2); color: #fff; border: 1px solid rgba(245,158,11,0.4); padding: 0.4rem 0.75rem;">📄 Read Document Text</button>
+          <button class="tag home-quick-prompt" data-prompt="Search memory for keys" style="cursor: pointer; background: rgba(16,185,129,0.2); color: #fff; border: 1px solid rgba(16,185,129,0.4); padding: 0.4rem 0.75rem;">🧠 Find Remembered Item</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass feature-card" data-tab-target="camera">
+          <div class="card-icon" style="background: rgba(79,70,229,0.2); color: #818cf8;">📷</div>
+          <h3>Live Camera Vision</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Instant scene narration, obstacle detection, and safety warnings.</p>
+          <button class="btn btn-primary" style="margin-top: auto;">Open Camera</button>
+        </div>
+
+        <div class="glass feature-card" data-tab-target="voice">
+          <div class="card-icon" style="background: rgba(6,182,212,0.2); color: #22d3ee;">🎙️</div>
+          <h3>Voice Assistant</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Hands-free conversational AI companion with instant audio speech responses.</p>
+          <button class="btn btn-primary" style="margin-top: auto;">Talk to Assistant</button>
+        </div>
+
+        <div class="glass feature-card" data-tab-target="ocr">
+          <div class="card-icon" style="background: rgba(245,158,11,0.2); color: #fbbf24;">📄</div>
+          <h3>Document & Text OCR</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Accurately read letters, medicine labels, receipts, and signs out loud.</p>
+          <button class="btn btn-outline" style="margin-top: auto;">Read Document</button>
+        </div>
+
+        <div class="glass feature-card" data-tab-target="emergency">
+          <div class="card-icon" style="background: rgba(239,68,68,0.2); color: #f87171;">🚨</div>
+          <h3>SOS Emergency Beacon</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">One-touch GPS beacon dispatch with direct phone and email caregiver alerts.</p>
+          <button class="btn btn-danger" style="margin-top: auto;">Emergency SOS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CAMERA TAB -->
+    <section id="tab-camera" class="tab-content">
+      <div class="camera-container glass">
+        <video id="camera-video" autoplay playsinline muted></video>
+        <canvas id="camera-canvas" style="display: none;"></canvas>
+      </div>
+
+      <div class="camera-controls">
+        <div class="mode-selector">
+          <span class="mode-chip active" data-mode="UNIFIED_COMPANION">⚡ Auto Unified</span>
+          <span class="mode-chip" data-mode="SCENE_MODE">🏡 Scene Layout</span>
+          <span class="mode-chip" data-mode="HAZARD_MODE">⚠️ Safety Hazard</span>
+          <span class="mode-chip" data-mode="OCR_MODE">📖 Text OCR</span>
+        </div>
+
+        <button id="btn-capture" class="btn btn-primary" style="width: 100%; max-width: 320px; font-size: 1.15rem;">
+          📸 Capture & Analyze View
+        </button>
+      </div>
+
+      <div id="camera-result" class="glass result-box" style="display: none;">
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">AI Scene Description</h3>
+        <p id="camera-spoken-text" style="font-size: 1.1rem; font-weight: 500;"></p>
+        <div id="camera-tags" class="tags-row"></div>
+      </div>
+    </section>
+
+    <!-- 3. VOICE ASSISTANT TAB -->
+    <section id="tab-voice" class="tab-content">
+      <div class="glass" style="padding: 2rem; border-radius: var(--radius-lg); text-align: center;">
+        <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Voice AI Companion</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Tap the microphone and ask questions about your surroundings or memory.</p>
+
+        <div class="mic-wrapper">
+          <button id="voice-mic-btn" class="mic-btn" aria-label="Tap to speak">🎙️</button>
+          <p id="voice-transcript" style="font-size: 1.1rem; min-height: 28px; color: var(--accent);">Tap microphone to begin...</p>
+        </div>
+
+        <div id="voice-response-box" class="glass" style="margin-top: 1rem; padding: 1.25rem; border-radius: var(--radius-md); text-align: left;">
+          <h4 style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">VisionMate Response</h4>
+          <p id="voice-response" style="font-size: 1.1rem; font-weight: 600; margin-top: 0.25rem;">Ready to listen...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OCR TAB -->
+    <section id="tab-ocr" class="tab-content">
+      <div class="glass" style="padding: 1.75rem; border-radius: var(--radius-lg);">
+        <h2>Read Document or Sign</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Upload an image or snapshot of medicine packaging, receipt, or paper.</p>
+
+        <input type="file" id="ocr-file-input" accept="image/*" style="margin-bottom: 1.5rem;" />
+
+        <div class="glass" style="padding: 1.25rem; border-radius: var(--radius-md); min-height: 120px; margin-bottom: 1rem;">
+          <p id="ocr-extracted-text" style="white-space: pre-wrap; font-size: 1.05rem;">Upload or capture a document to read text.</p>
+        </div>
+
+        <button id="btn-ocr-read" class="btn btn-primary">🔊 Read Aloud</button>
+      </div>
+    </section>
+
+    <!-- 5. SMART MEMORY TAB -->
+    <section id="tab-memory" class="tab-content">
+      <div class="glass" style="padding: 1.5rem; border-radius: var(--radius-lg);">
+        <h2>🧠 Smart Long-Term Memory</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">Indexed visual scenes, items, text, and safety warnings.</p>
+
+        <input type="text" id="memory-search-input" placeholder="🔍 Search memories (e.g. bottle, keys, receipt)..." 
+               style="width: 100%; padding: 0.85rem; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); color: #fff; font-size: 1rem;" />
+
+        <div id="memory-list-container" class="memory-list"></div>
+      </div>
+    </section>
+
+    <!-- 6. SOS EMERGENCY TAB -->
+    <section id="tab-emergency" class="tab-content">
+      <div class="sos-box">
+        <div style="font-size: 4rem;">🚨</div>
+        <h2 style="font-size: 2rem; font-weight: 900; color: #ff6b6b;">EMERGENCY SOS BEACON</h2>
+        <p style="color: var(--text-muted); max-width: 450px;">
+          Pressing the SOS button alerts your caregiver with your exact GPS location.
+        </p>
+
+        <button id="btn-sos" class="sos-big-btn">TRIGGER EMERGENCY SOS</button>
+
+        <div class="glass" style="padding: 1rem; border-radius: var(--radius-md); width: 100%; max-width: 400px; text-align: left;">
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Current Detected Location:</p>
+          <strong id="sos-location-text" style="font-size: 1rem; color: var(--accent);">Acquiring GPS location...</strong>
+        </div>
+
+        <div style="display: flex; gap: 1rem; width: 100%; max-width: 400px; margin-top: 0.5rem;">
+          <button id="btn-call-caregiver" class="btn btn-primary" style="flex: 1;">📞 Call Caregiver</button>
+          <button id="btn-email-caregiver" class="btn btn-outline" style="flex: 1;">✉️ Email Alert</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SETTINGS TAB -->
+    <section id="tab-settings" class="tab-content">
+      <div class="glass" style="padding: 2rem; border-radius: var(--radius-lg);">
+        <h2>⚙️ Accessibility & Caregiver Settings</h2>
+        
+        <h3 style="margin-top: 1.5rem; margin-bottom: 1rem; font-size: 1.15rem;">Visual & Audio Controls</h3>
+        <label style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; cursor: pointer;">
+          <input type="checkbox" id="setting-contrast" style="width: 22px; height: 22px;" />
+          <span style="font-weight: 600;">High Contrast Yellow/Black Mode</span>
+        </label>
+
+        <label style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; cursor: pointer;">
+          <input type="checkbox" id="setting-large-text" style="width: 22px; height: 22px;" />
+          <span style="font-weight: 600;">Large Accessible Text</span>
+        </label>
+
+        <h3 style="margin-top: 1.5rem; margin-bottom: 1rem; font-size: 1.15rem;">Caregiver Contact Info</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; max-width: 480px; margin-bottom: 1.5rem;">
+          <label>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Caregiver Name</span>
+            <input type="text" id="input-caregiver-name" placeholder="Name" 
+                   style="width: 100%; padding: 0.75rem; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); color: #fff; margin-top: 0.25rem;" />
+          </label>
+          <label>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Caregiver Phone Number</span>
+            <input type="tel" id="input-caregiver-phone" placeholder="+1234567890" 
+                   style="width: 100%; padding: 0.75rem; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); color: #fff; margin-top: 0.25rem;" />
+          </label>
+          <label>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Caregiver Email</span>
+            <input type="email" id="input-caregiver-email" placeholder="caregiver@example.com" 
+                   style="width: 100%; padding: 0.75rem; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); color: #fff; margin-top: 0.25rem;" />
+          </label>
+        </div>
+
+        <button id="btn-save-settings" class="btn btn-primary">Save Settings</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Mobile Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="bottom-nav-item active" data-tab-target="home">
+      <span style="font-size: 1.25rem;">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="bottom-nav-item" data-tab-target="camera">
+      <span style="font-size: 1.25rem;">📷</span>
+      <span>Camera</span>
+    </button>
+    <button class="bottom-nav-item" data-tab-target="voice">
+      <span style="font-size: 1.25rem;">🎙️</span>
+      <span>Voice</span>
+    </button>
+    <button class="bottom-nav-item" data-tab-target="memory">
+      <span style="font-size: 1.25rem;">🧠</span>
+      <span>Memory</span>
+    </button>
+    <button class="bottom-nav-item danger-item" data-tab-target="emergency">
+      <span style="font-size: 1.25rem;">🚨</span>
+      <span>SOS</span>
+    </button>
+  </nav>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
